@@ -9,6 +9,8 @@ The owner of this project isn't a developer. Write to them in plain language, sh
 ## Decisions so far (2026-11-02)
 
 - **Free only.** Free hosting and the Supabase free tier for the shared database and staff logins.
+- **Keep-awake:** a Cloudflare Worker (`academy-keepalive`, code in `keepalive/worker.js`) pings
+  Supabase every 3 days so the free project is never paused during a long closure.
 - **Hosting:** Cloudflare Pages at https://academy-database.pages.dev, deployed from `main` within a
   minute of merging (no build step; the build command is `exit 0`). It moved off GitHub Pages on
   2026-11-21 because the owner now runs it for the gym as a paid service, which GitHub Pages' rules
